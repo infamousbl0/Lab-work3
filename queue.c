@@ -37,3 +37,18 @@ int dequeue(Queue *q) {
         return -1;
     }
 }
+
+int is_empty(Queue *q) {
+    if (q->head == NULL && q->tail == NULL) {
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+void free_queue(Queue *q) {
+    while (is_empty(q) != 1) {
+        dequeue(q);
+    }
+}
