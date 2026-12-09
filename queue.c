@@ -1,3 +1,7 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "queue.h"
+
 void init_queue(Queue *q) {
     q->head = NULL;
     q->tail = NULL;
