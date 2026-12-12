@@ -4,19 +4,20 @@
 #include <stdlib.h>
 
 int main(void) {
-    Queue *q;
-    init_queue(q);
-    enqueue(q, 15);
-    enqueue(q, 7);
-    enqueue(q, 23);
-    enqueue(q, 4);
-    select_sort(q);
-    Node *cur = q->head;
+    Queue q = {0};
+    enqueue(&q, 7);
+    enqueue(&q, 23);
+    enqueue(&q, 5);
+    enqueue(&q, 6);
+    enqueue(&q, 4);
+    enqueue(&q, 4);
+    Queue d = select_sort(&q);
+    Node *cur = d.head;
     while (cur != NULL) {
         printf("%d\n", cur->val);
         cur = cur->next;
     }
-    free_queue(q);
+    free_queue(&d);
     return 0;
 
 }

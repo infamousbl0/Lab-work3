@@ -2,14 +2,9 @@
 #include <stdlib.h>
 #include "queue.h"
 
-void init_queue(Queue *q) {
-    q->head = NULL;
-    q->tail = NULL;
-}
-
 void enqueue(Queue *q, int new_val) {
     struct Node *new_el;
-    new_el = malloc(sizeof(Node));
+    new_el = (Node *)malloc(sizeof(Node));
     new_el->val = new_val;
     new_el->next = NULL;
     if (q->tail != NULL) {
@@ -42,17 +37,8 @@ int dequeue(Queue *q) {
     }
 }
 
-int is_empty(Queue *q) {
-    if (q->head == NULL && q->tail == NULL) {
-        return 1;
-    }
-    else {
-        return 0;
-    }
-}
-
 void free_queue(Queue *q) {
-    while (is_empty(q) != 1) {
+    while (q->head != NULL) {
         dequeue(q);
     }
 }

@@ -1,12 +1,6 @@
 #include "queue.h"
 #include <stdlib.h>
 
-void swap(Node *node1, Node *node2) {
-    int dop = node1->val;
-    node1->val = node2->val;
-    node2->val = dop;
-}
-
 Node *min(Node *st) {
     Node *min_el = st;
     Node *cur = st;
@@ -19,12 +13,30 @@ Node *min(Node *st) {
     return min_el;
 }
 
-void select_sort(Queue *q) {
-    Node *cur = q->head;
-    Node *m = min(q->head);
-    while (cur != NULL) {
-        m = min(cur);
-        swap(m, cur);
-        cur = cur->next;
-    } 
+Queue select_sort(Queue *q) {
+    Queue done;
+    done.tail = NULL;
+    done.head = NULL;
+    while (q->head != NULL) {
+        Node *cur = q->head;
+        Node *m = min(q->head);
+        enqueue(&done, m->val);
+        if (m == q->head) {
+            q->head = m->next;
+            if (q->head == NULL) {
+                q->tail = NULL;
+            }
+        }
+        else {
+            while (cur->next != m) {
+                cur = cur->next;
+            }
+            cur->next = m->next;
+            if (q->tail == m) {
+                q->tail = cur;
+            }
+        }
+        free(m);
+    }
+    return done;
 }
