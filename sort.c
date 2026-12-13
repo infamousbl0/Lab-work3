@@ -120,20 +120,34 @@ void select_sort(Queue *q) {
     }
 }
 
-void quick_sort(Queue *q) {
-    int n = count_nodes(q);
-    int l = 0;
-    int r = n - 1;
-    Node **arr = (Node **)malloc(n * sizeof(Node *));
-    Node *cur = q->head;
-    for (int k = 0; k<n; k++) {
-        arr[k] = cur;
-        cur = cur->next;
-    }
-    pivo = arr[(l + r) / 2]->val;
+void quick_sort_array(Node **arr, int l, int r) {
     int i = l;
     int j = r;
+    int pivo = arr[(l + r) / 2]->val;
     while (i <= j) {
-        arr[i]->val
+
+        while (arr[i]->val < pivot) {
+            i++;
+        }
+
+        while (arr[j]->val > pivot) {
+            j--;
+        }
+
+        if (i <= j) {
+            i++;
+            j--;
+        }
     }
+}
+
+void quick_sort(Queue *q) {
+    n = count_nodes(q)
+    Node **arr = (Node **)malloc(n * sizeof(Node *));
+    Node *cur = q->head;
+    for (int i = 0, i<n, i++) {
+        arr[i] = cur;
+        cur = cur->next;
+    }
+
 }
