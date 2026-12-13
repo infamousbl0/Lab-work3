@@ -51,16 +51,16 @@ Queue select_sort(Queue *q) {
     return done;  
 }
 
-static void quick_sort_array(Node **arr, int left, int right) {
+void quick_sort_array(Node **arr, int left, int right) {
     int i = left;
     int j = right;
-    int pivot = arr[left + (right - left) / 2]->val;
+    int pivo = arr[left + (right - left) / 2]->val;
 
     while (i <= j) {
-        while (arr[i]->val < pivot) {
+        while (arr[i]->val < pivo) {
             ++i;
         }
-        while (arr[j]->val > pivot) {
+        while (arr[j]->val > pivo) {
             --j;
         }
 
@@ -95,7 +95,7 @@ void quick_sort(Queue *q) {
         return;
     }
 
-    Node **arr = malloc((size_t)n * sizeof(*arr));
+    Node **arr = (Node **)malloc(n * sizeof(*arr));
     if (arr == NULL) {
         return;
     }
