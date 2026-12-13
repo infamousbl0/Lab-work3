@@ -11,13 +11,13 @@ int main(void) {
     enqueue(&q, 6);
     enqueue(&q, 4);
     enqueue(&q, 4);
-    Queue d = select_sort(&q);
-    Node *cur = d.head;
+    quick_sort(&q);
+    Node *cur = q.head;
     while (cur != NULL) {
         printf("%d\n", cur->val);
         cur = cur->next;
     }
-    free_queue(&d);
+    free_queue(&q);
     return 0;
 
 }
