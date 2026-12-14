@@ -1,0 +1,1 @@
+void save_res(const char *filename, Queue *q, Queue *p);
