@@ -2,6 +2,15 @@
 #include <stdlib.h>
 #include "queue.h"
 
+void init_queue(Queue *q) {
+    q->head = NULL;
+    q->tail = NULL;
+}
+
+int is_empty(Queue *q) {
+    return q->head == NULL;
+}
+
 void enqueue(Queue *q, int new_val) {
     struct Node *new_el;
     new_el = (Node *)malloc(sizeof(Node));
@@ -38,7 +47,7 @@ int dequeue(Queue *q) {
 }
 
 void free_queue(Queue *q) {
-    while (q->head != NULL) {
+    while (is_empty(q) != 1) {
         dequeue(q);
     }
 }
