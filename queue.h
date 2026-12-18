@@ -11,3 +11,5 @@ typedef struct Queue {
 void enqueue(Queue *q, int new_val);
 int dequeue(Queue *q);
 void free_queue(Queue *q);
+void init_queue(Queue *q);
+int is_empty(Queue *q);

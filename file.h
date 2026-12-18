@@ -1,1 +1,1 @@
-void save_res(const char *filename, Queue *q, Queue *p);
+void save_res(const char *filename, Queue *q, Queue *p, Queue *g);
