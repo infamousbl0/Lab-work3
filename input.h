@@ -1,4 +1,2 @@
-
-
-
-int read_and_fill_queue(Queue *q);
+int fill_queue(Queue *q);
+char *read_line(void);

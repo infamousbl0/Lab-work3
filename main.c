@@ -5,16 +5,19 @@
 #include <stdlib.h>
 #include "file.h"
 #include <locale.h>
+#include <windows.h>
 
 
 
 int main(void) {
-    setlocale(LC_ALL, "Russian");
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, ".UTF8");
     Queue q = {0};
     Queue q_c = {0};
     Queue q0 = {0};
     Queue q1 = {0};
-    read_and_fill_queue(&q);
+    fill_queue(&q);
     while (is_empty(&q) != 1) {
         int x = dequeue(&q);
         enqueue(&q_c, x);
