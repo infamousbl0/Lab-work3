@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include "queue.h"
+#include "file.h"
 
 
 void save_res(char *filename, Queue *q, Queue *p, Queue *g) {
@@ -51,3 +53,23 @@ void save_res(char *filename, Queue *q, Queue *p, Queue *g) {
     fclose(file);
 }
 
+char *read_file(char *filename) {
+    FILE *file = fopen(filename, "r");
+    int size = READFILE_SIZE;
+    int c = fgetc(file);
+    char *text = malloc(size);
+    int i = 0;
+    while (c != EOF) {
+        if (i + 1 >= size) {
+            size *= 2;
+            text = realloc(text, size);
+        }
+        text[i] = (char)c;
+        i++;
+        c = fgetc(file);
+    }
+    text[i] = '\0';
+    fclose(file);
+    
+    return text;
+}

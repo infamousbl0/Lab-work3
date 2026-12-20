@@ -59,15 +59,16 @@ int fill_queue(Queue *q) {
 
 char *read_line(void) {
 
-    char *vvod = malloc(128);
+    char *vvod = malloc(READLINE_SIZE);
+
     if (vvod == NULL) {
         return NULL;
     }
 
     int i = 0;
-    int size = 128;
+    int size = READLINE_SIZE;
 
-    while (i < size - 1) {
+    while (1) {
 
         int c = getchar();
 
@@ -76,9 +77,11 @@ char *read_line(void) {
         }
 
         if (i >= size - 1) {
+
             size *= 2;
 
             char *t = realloc(vvod, size);
+
             if (t == NULL) {
                 free(vvod);
                 return NULL;
@@ -92,5 +95,6 @@ char *read_line(void) {
     }
 
     vvod[i] = '\0';
+
     return vvod;
 }
