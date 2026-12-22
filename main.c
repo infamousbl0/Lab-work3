@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <string.h>
 #include <time.h>
+#include "benchmark.h"
 
 
 int main(int argc, char *argv[]) {
@@ -26,6 +27,10 @@ int main(int argc, char *argv[]) {
 
         printf("%s", text);
         free(text);
+        return 0;
+    }
+    if (argc == 2 && strcmp(argv[1], "--benchmark") == 0) {
+        run_benchmark();
         return 0;
     }
 

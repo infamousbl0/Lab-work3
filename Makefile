@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -O2
 
 TARGET = program
-SOURCES = main.c queue.c input.c sort.c file.c
+SOURCES = main.c queue.c input.c sort.c file.c benchmark.c
 OBJECTS = $(SOURCES:.c=.o)
 
 all: $(TARGET)

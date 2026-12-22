@@ -57,7 +57,7 @@ char *read_file(char *filename) {
     FILE *file = fopen(filename, "r");
     int size = READFILE_SIZE;
     int c = fgetc(file);
-    char *text = malloc(size);
+    char *text = (char *)malloc(size);
     int i = 0;
     while (c != EOF) {
         if (i + 1 >= size) {

@@ -59,9 +59,9 @@ int fill_queue(Queue *q) {
 
 char *read_line(void) {
 
-    char *vvod = malloc(READLINE_SIZE);
+    char *inp = malloc(READLINE_SIZE);
 
-    if (vvod == NULL) {
+    if (inp == NULL) {
         return NULL;
     }
 
@@ -80,21 +80,21 @@ char *read_line(void) {
 
             size *= 2;
 
-            char *t = realloc(vvod, size);
+            char *t = realloc(inp, size);
 
             if (t == NULL) {
-                free(vvod);
+                free(inp);
                 return NULL;
             }
 
-            vvod = t;
+            inp = t;
         }
 
-        vvod[i] = (char)c;
+        inp[i] = (char)c;
         i++;
     }
 
-    vvod[i] = '\0';
+    inp[i] = '\0';
 
-    return vvod;
+    return inp;
 }

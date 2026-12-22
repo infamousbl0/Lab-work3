@@ -30,7 +30,7 @@ Queue select_sort(Queue *q) {
 
 void move_queue(Queue *q, Queue *temp) {
     while (is_empty(q) != 1) {
-        enqueue(temp, dequeue(q));
+        enqueue(temp, dequeue(q)); 
     }
 }
 
