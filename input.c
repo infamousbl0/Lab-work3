@@ -59,7 +59,7 @@ int fill_queue(Queue *q) {
 
 char *read_line(void) {
 
-    char *inp = malloc(READLINE_SIZE);
+    char *inp = (char *)malloc(READLINE_SIZE);
 
     if (inp == NULL) {
         return NULL;
