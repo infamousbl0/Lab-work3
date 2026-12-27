@@ -1,19 +1,24 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -O2
+all: Lab3
 
-TARGET = program
-SOURCES = main.c queue.c input.c sort.c file.c benchmark.c
-OBJECTS = $(SOURCES:.c=.o)
+Lab3: main.o queue.o input.o sort.o file.o benchmark.o
+	gcc -o Lab3 main.o queue.o input.o sort.o file.o benchmark.o
 
-all: $(TARGET)
+main.o: main.c queue.h sort.h input.h file.h benchmark.h
+	gcc -c main.c -o main.o
 
-$(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJECTS)
+queue.o: queue.c queue.h
+	gcc -c queue.c -o queue.o
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+input.o: input.c input.h queue.h
+	gcc -c input.c -o input.o
 
-clean:
-	rm -f $(OBJECTS) $(TARGET) $(TARGET).exe
+sort.o: sort.c sort.h queue.h
+	gcc -c sort.c -o sort.o
 
-.PHONY: all clean
+file.o: file.c file.h queue.h
+	gcc -c file.c -o file.o
+
+benchmark.o: benchmark.c benchmark.h file.h sort.h queue.h
+	gcc -c benchmark.c -o benchmark.o
+
+.PHONY: all

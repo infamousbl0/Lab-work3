@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include "queue.h"
 #include "sort.h"
@@ -64,8 +63,48 @@ int main(int argc, char *argv[]) {
     SetConsoleCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF8");
 
-    if (argc == 3 && strcmp(argv[1], "--file") == 0) {
-        char *text = read_file(argv[2]);
+    int file_mode = 0;
+
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--file") == 0) {
+            file_mode = 1;
+            break;
+        }
+    }
+
+    if (file_mode) {
+        char filename[READFILE_SIZE];
+
+        printf("Введите название файла: ");
+
+        if (fgets(filename, sizeof(filename), stdin) == NULL) {
+            printf("Ошибка ввода имени файла\n");
+            return 1;
+        }
+
+        if (strchr(filename, '\n') == NULL && !feof(stdin)) {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF) {
+            }
+            printf("Слишком длинное имя файла\n");
+            return 1;
+        }
+
+        filename[strcspn(filename, "\r\n")] = '\0';
+
+        if (filename[0] == '\0') {
+            printf("Имя файла не указано\n");
+            return 1;
+        }
+
+        char *extension = strrchr(filename, '.');
+
+        if (extension == NULL || strcmp(extension, ".txt") != 0) {
+            printf("Ошибка: разрешены только файлы .txt\n");
+            return 1;
+        }
+
+        char *text = read_file(filename);
 
         if (text == NULL) {
             printf("Ошибка чтения файла\n");
