@@ -21,4 +21,5 @@ file.o: file.c file.h queue.h
 benchmark.o: benchmark.c benchmark.h file.h sort.h queue.h
 	gcc -c benchmark.c -o benchmark.o
 
+
 .PHONY: all

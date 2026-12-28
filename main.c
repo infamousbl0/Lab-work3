@@ -11,7 +11,7 @@
 #include "benchmark.h"
 
 int ask_repeat(void) {
-    char answer[128];
+    char answer[READFILE_SIZE];
 
     while (1) {
         printf("Повторить программу? (y/n): ");
@@ -19,7 +19,6 @@ int ask_repeat(void) {
         if (fgets(answer, sizeof(answer), stdin) == NULL) {
             return 0;
         }
-
         if (strchr(answer, '\n') == NULL && !feof(stdin)) {
             int c;
             while ((c = getchar()) != '\n' && c != EOF) {
@@ -63,57 +62,24 @@ int main(int argc, char *argv[]) {
     SetConsoleCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF8");
 
-    int file_mode = 0;
-
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--file") == 0) {
-            file_mode = 1;
-            break;
-        }
-    }
-
-    if (file_mode) {
-        char filename[READFILE_SIZE];
-
-        printf("Введите название файла: ");
-
-        if (fgets(filename, sizeof(filename), stdin) == NULL) {
-            printf("Ошибка ввода имени файла\n");
-            return 1;
-        }
-
-        if (strchr(filename, '\n') == NULL && !feof(stdin)) {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF) {
+            if (i + 1 >= argc || strncmp(argv[i + 1], "--", 2) == 0) {
+                printf("Ошибка: после --file необходимо указать имя файла.\n");
+                return 1;
             }
-            printf("Слишком длинное имя файла\n");
-            return 1;
+
+            char *text = read_results(argv[i + 1]);
+
+            if (text == NULL) {
+                printf("Ошибка: файл не содержит корректные результаты сортировки.\n");
+                return 1;
+            }
+
+            printf("%s", text);
+            free(text);
+            return 0;
         }
-
-        filename[strcspn(filename, "\r\n")] = '\0';
-
-        if (filename[0] == '\0') {
-            printf("Имя файла не указано\n");
-            return 1;
-        }
-
-        char *extension = strrchr(filename, '.');
-
-        if (extension == NULL || strcmp(extension, ".txt") != 0) {
-            printf("Ошибка: разрешены только файлы .txt\n");
-            return 1;
-        }
-
-        char *text = read_file(filename);
-
-        if (text == NULL) {
-            printf("Ошибка чтения файла\n");
-            return 1;
-        }
-
-        printf("%s", text);
-        free(text);
-        return 0;
     }
 
     if (argc == 2 && strcmp(argv[1], "--benchmark") == 0) {

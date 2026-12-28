@@ -1,3 +1,12 @@
+Исходная очередь:
+42 4324 224 344 3 
+Отсортированная очередь(выбором):
+3 42 224 344 4324 
+Отсортированная очередь(Хоара):
+3 42 224 344 4324 
+
+
+
 #include <stdio.h>
 #include "queue.h"
 #include "sort.h"
@@ -9,6 +18,7 @@
 #include <string.h>
 #include <time.h>
 #include "benchmark.h"
+
 
 int ask_repeat(void) {
     char answer[128];
@@ -179,3 +189,4 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
+

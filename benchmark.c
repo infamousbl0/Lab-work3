@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,7 +14,7 @@
 #include "benchmark.h"
 
 #define REPEATS 10
-#define TEST_COUNT 20
+#define TEST_COUNT 28
 
 void copy_queue(Queue *q, Queue *p) {
     Queue temp;
@@ -94,10 +95,9 @@ double measure_quick(Queue *q, LARGE_INTEGER *frequency) {
 
 void create_tests(void) {
     int sizes[TEST_COUNT] = {
-        100, 200, 300, 400, 500,
-        600, 700, 800, 900, 1000,
-        1500, 2000, 2500, 3000, 3500,
-        4000, 4500, 5000, 7500, 10000
+        10, 20, 30, 40, 50, 60, 70, 80, 90, 100,
+        200, 300, 400, 500, 600, 700, 800, 900, 1000,
+        2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000
     };
 
     _mkdir("tests");
@@ -106,16 +106,10 @@ void create_tests(void) {
 
     for (int i = 0; i < TEST_COUNT; i++) {
         char name[50];
+
         sprintf(name, "tests/test%d.txt", sizes[i]);
 
-        FILE *file = fopen(name, "r");
-
-        if (file != NULL) {
-            fclose(file);
-            continue;
-        }
-
-        file = fopen(name, "w");
+        FILE *file = fopen(name, "w");
 
         if (file == NULL) {
             continue;
@@ -132,10 +126,9 @@ void create_tests(void) {
 
 void run_benchmark(void) {
     int sizes[TEST_COUNT] = {
-        100, 200, 300, 400, 500,
-        600, 700, 800, 900, 1000,
-        1500, 2000, 2500, 3000, 3500,
-        4000, 4500, 5000, 7500, 10000
+        10, 20, 30, 40, 50, 60, 70, 80, 90, 100,
+        200, 300, 400, 500, 600, 700, 800, 900, 1000,
+        2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000
     };
 
     create_tests();
